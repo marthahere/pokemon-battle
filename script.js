@@ -4,6 +4,7 @@ const inputTwo = document.getElementById("pokemon-two");
 const message = document.getElementById("message");
 const battleLog = document.getElementById("battle-log");
 const battleCount = document.getElementById("battle-count");
+const clearAll = document.getElementById("clear-all");
 
 // Ask PokeAPI for one Pokemon
 // Returns the data if it was found or null if the server said no
@@ -86,10 +87,15 @@ function addBattle(dataOne, dataTwo, result, winnerName) {
     fighters.appendChild(createFighter(dataOne, winnerName));
     fighters.appendChild(createFighter(dataTwo, winnerName));
 
-    // starting this (needs more)
+    // For the Remove button
     const removeButton = document.createElement("button");
     removeButton.setAttribute("type", "button");
     removeButton.textContent = "Remove";
+
+    removeButton.addEventListener("click", function () {
+        battle.remove();
+        updateCount();
+    });
 
     battle.appendChild(heading);
     battle.appendChild(fighters);
@@ -166,4 +172,11 @@ form.addEventListener("submit", async function (event) {
     } catch (error) {
         message.textContent = "PokeAPI couldn't be reached.";
     }
+});
+
+// For the Clear All button
+clearAll.addEventListener("click", function () {
+    battleLog.textContent = "";
+    message.textContent = "";
+    updateCount();
 });
