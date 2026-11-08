@@ -2,6 +2,8 @@ const form = document.getElementById("battle-form");
 const inputOne = document.getElementById("pokemon-one");
 const inputTwo = document.getElementById("pokemon-two");
 const message = document.getElementById("message");
+const battleLog = document.getElementById("battle-log");
+const battleCount = document.getElementById("battle-count");
 
 // Ask PokeAPI for one Pokemon
 // Returns the data if it was found or null if the server said no
@@ -33,6 +35,78 @@ function getTypes(data) {
     }
 
     return typeNames.join(", ");
+}
+
+// Build one Pokemon's side of a battle card (sprite, name, types, total)
+function createFighter(data, winnerName) {
+    const fighter = document.createElement("div");
+    fighter.classList.add("fighter");
+
+    const image = document.createElement("img");
+    image.setAttribute("src", data.sprites.front_default);
+    image.setAttribute("alt", data.name);
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("p");
+    name.textContent = data.name;
+    name.style.fontWeight = "bold";
+
+    // The winner's name shall be green 
+    if (data.name === winnerName) {
+        name.style.color = "green";
+    }
+
+    const types = document.createElement("p");
+    types.textContent = getTypes(data);
+
+    const total = document.createElement("p");
+    total.textContent = "Total stats: " + getTotalStats(data);
+
+    info.appendChild(name);
+    info.appendChild(types);
+    info.appendChild(total);
+
+    fighter.appendChild(image);
+    fighter.appendChild(info);
+
+    return fighter;
+}
+
+// Build the whole battle card and add to end of log
+function addBattle(dataOne, dataTwo, result, winnerName) {
+    const battle = document.createElement("div");
+    battle.classList.add("battle");
+
+    const heading = document.createElement("h3");
+    heading.textContent = result;
+
+    const fighters = document.createElement("div");
+    fighters.classList.add("fighters");
+    fighters.appendChild(createFighter(dataOne, winnerName));
+    fighters.appendChild(createFighter(dataTwo, winnerName));
+
+    // starting this (needs more)
+    const removeButton = document.createElement("button");
+    removeButton.setAttribute("type", "button");
+    removeButton.textContent = "Remove";
+
+    battle.appendChild(heading);
+    battle.appendChild(fighters);
+    battle.appendChild(removeButton);
+
+    battleLog.appendChild(battle);
+}
+
+// Show how many battles are in the log
+function updateCount() {
+    const count = battleLog.children.length;
+
+    if (count === 1) {
+        battleCount.textContent = "1 battle";
+    } else {
+        battleCount.textContent = count + " battles";
+    }
 }
 
 form.addEventListener("submit", async function (event) {
@@ -87,8 +161,8 @@ form.addEventListener("submit", async function (event) {
             result = "It's a tie!";
         }
 
-        // (to check, delete later)
-        console.log(result, "|", dataOne.name, totalOne, getTypes(dataOne), "|", dataTwo.name, totalTwo, getTypes(dataTwo));
+        addBattle(dataOne, dataTwo, result, winner);
+        updateCount();
     } catch (error) {
         message.textContent = "PokeAPI couldn't be reached.";
     }
