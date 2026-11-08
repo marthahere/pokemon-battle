@@ -15,6 +15,26 @@ async function getPokemon(name) {
     return await response.json();
 }
 
+function getTotalStats(data) {
+    let total = 0;
+
+    for (const stat of data.stats) {
+        total = total + stat.base_stat;
+    }
+
+    return total;
+}
+
+function getTypes(data) {
+    const typeNames = [];
+
+    for (const entry of data.types) {
+        typeNames.push(entry.type.name);
+    }
+
+    return typeNames.join(", ");
+}
+
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -49,7 +69,26 @@ form.addEventListener("submit", async function (event) {
         }
 
         message.textContent = "";
-        console.log(dataOne, dataTwo);
+                // Add up the stats for each Pokemon
+        const totalOne = getTotalStats(dataOne);
+        const totalTwo = getTotalStats(dataTwo);
+
+        // The higher total wins. Equal totals are a tie.
+        let result;
+        let winner = null;
+
+        if (totalOne > totalTwo) {
+            winner = dataOne.name;
+            result = winner + " wins!";
+        } else if (totalTwo > totalOne) {
+            winner = dataTwo.name;
+            result = winner + " wins!";
+        } else {
+            result = "It's a tie!";
+        }
+
+        // (to check, delete later)
+        console.log(result, "|", dataOne.name, totalOne, getTypes(dataOne), "|", dataTwo.name, totalTwo, getTypes(dataTwo));
     } catch (error) {
         message.textContent = "PokeAPI couldn't be reached.";
     }
