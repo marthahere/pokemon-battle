@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7f7;
+    color: #222;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px 25px;
+}
+
+h1 {
+    margin: 0 0 25px;
+    color: red;
+    border-bottom: 3px solid black;
+    display: inline-block;
+}
+
+header p {
+    margin: 0 0 20px;
+    color: #666;
+}
+
+/* form */
+#battle-form {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+button {
+    padding: 8px 14px;
+    border: 1px solid #999;
+    background: #eee;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background: yellow;
+    border-color: black;
+    color:black;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* message */
+#message {
+    margin: 15px 0;
+    padding: 8px;
+    border: 1px dashed #bbb;
+    min-height: 1.2em;
+}
+
+#message:empty {
+    display: none;
+}
+
+/* count and clear all */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#battle-count {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+/* battle cards (used once we build them in the script) */
+.battle {
+    border: 1px solid #ccc;
+    padding: 12px 15px;
+    margin-top: 15px;
+}
+
+.battle h3 {
+    margin: 0 0 10px;
+}
+
+.fighters {
+    display: flex;
+    gap: 20px;
+}
+
+.fighter {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+.fighter img {
+    width: 96px;
+    height: 96px;
+}
+
+.fighter p {
+    margin: 2px 0;
+}
+
+.battle button {
+    display: block;
+    margin: 10px 0 0 auto;
+}
